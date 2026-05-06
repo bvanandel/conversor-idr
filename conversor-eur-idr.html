@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor EUR / IDR</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f7f6f3;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e8e6e0;
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #e8e6e0;
+    }
+
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      background: #f0faf5;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-icon svg { width: 18px; height: 18px; }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: -0.2px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #9b9b9b;
+      margin-top: 1px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6b6b6b;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    input[type="date"],
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 40px;
+      border: 1px solid #e0deda;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fafaf9;
+      outline: none;
+      transition: border-color 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="date"]:focus,
+    input[type="number"]:focus,
+    select:focus { border-color: #1d9e75; background: #fff; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239b9b9b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    button {
+      width: 100%;
+      height: 42px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: -0.1px;
+    }
+
+    button:hover { background: #2d2d2d; }
+    button:active { transform: scale(0.99); }
+    button:disabled { background: #c0c0c0; cursor: not-allowed; }
+
+    .resultado {
+      display: none;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e8e6e0;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      background: #f7f6f3;
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #9b9b9b;
+      margin-bottom: 4px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .metric-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: -0.3px;
+    }
+
+    .metric-value.big {
+      font-size: 17px;
+      color: #1d9e75;
+    }
+
+    .notion-box {
+      background: #f0faf5;
+      border: 1px solid #c5e8d8;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .notion-box-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0f6e56;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .notion-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .notion-field-label {
+      font-size: 11px;
+      color: #0f6e56;
+      margin-bottom: 4px;
+    }
+
+    .notion-field-value {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #085041;
+      background: #fff;
+      border: 1px solid #c5e8d8;
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: all;
+    }
+
+    .notion-field-value:hover { background: #e4f4ed; }
+
+    .copy-hint {
+      font-size: 11px;
+      color: #9b9b9b;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .aviso {
+      display: none;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #7a5c00;
+      background: #fef9e7;
+      border: 1px solid #f4d66c;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #993c1d;
+      background: #faece7;
+      border: 1px solid #f0997b;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .divider-label {
+      font-size: 11px;
+      color: #c0bfba;
+      text-align: center;
+      margin: 1.5rem 0 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div class="header">
+    <div class="header-icon">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="9" cy="9" r="8" stroke="#1d9e75" stroke-width="1.5"/>
+        <path d="M11.5 6.5A3 3 0 0 0 6 9a3 3 0 0 0 5.5 2.5" stroke="#1d9e75" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M7 8h3M7 10h3" stroke="#1d9e75" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Conversor EUR / IDR</h1>
+      <div class="subtitle">Tipo de cambio histórico · BCE vía Frankfurter</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>Fecha</label>
+      <input type="date" id="fecha" />
+    </div>
+    <div class="field">
+      <label>Dirección</label>
+      <select id="direccion" onchange="cambiarDireccion()">
+        <option value="IDR_to_EUR">IDR → EUR</option>
+        <option value="EUR_to_IDR">EUR → IDR</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label id="label-importe">Importe en IDR</label>
+    <input type="number" id="importe" placeholder="Ej: 350000" min="0" />
+  </div>
+
+  <button id="btn" onclick="calcular()">Calcular tipo de cambio histórico</button>
+
+  <div id="error-box" class="error-box"></div>
+
+  <div class="resultado" id="resultado">
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Importe</div>
+        <div class="metric-value" id="res-importe">—</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">1 EUR =</div>
+        <div class="metric-value" id="res-tasa">—</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label" id="res-label">Resultado</div>
+        <div class="metric-value big" id="res-valor">—</div>
+      </div>
+    </div>
+
+    <div class="notion-box">
+      <div class="notion-box-title">Copiar a Notion</div>
+      <div class="notion-fields">
+        <div>
+          <div class="notion-field-label" id="copy-label-1">Cantidad IDR</div>
+          <div class="notion-field-value" id="copy-idr" title="Haz clic para seleccionar">—</div>
+        </div>
+        <div>
+          <div class="notion-field-label">Tipo de cambio</div>
+          <div class="notion-field-value" id="copy-tasa" title="Haz clic para seleccionar">—</div>
+        </div>
+      </div>
+      <div class="copy-hint">Haz clic en el valor para seleccionarlo y copiarlo</div>
+    </div>
+
+    <div class="aviso" id="aviso"></div>
+
+  </div>
+
+</div>
+
+<script>
+  const hoy = new Date().toISOString().split('T')[0];
+  const fechaInput = document.getElementById('fecha');
+  fechaInput.value = hoy;
+  fechaInput.max = hoy;
+
+  function cambiarDireccion() {
+    const dir = document.getElementById('direccion').value;
+    document.getElementById('label-importe').textContent =
+      dir === 'IDR_to_EUR' ? 'Importe en IDR (rupias)' : 'Importe en EUR (euros)';
+    document.getElementById('resultado').style.display = 'none';
+    document.getElementById('error-box').style.display = 'none';
+  }
+
+  async function calcular() {
+    const fecha = document.getElementById('fecha').value;
+    const importe = parseFloat(document.getElementById('importe').value);
+    const dir = document.getElementById('direccion').value;
+    const btn = document.getElementById('btn');
+    const errBox = document.getElementById('error-box');
+    const resDiv = document.getElementById('resultado');
+
+    errBox.style.display = 'none';
+    resDiv.style.display = 'none';
+
+    if (!fecha) { mostrarError('Selecciona una fecha.'); return; }
+    if (!importe || isNaN(importe) || importe <= 0) { mostrarError('Introduce un importe válido mayor que cero.'); return; }
+
+    btn.textContent = 'Consultando BCE...';
+    btn.disabled = true;
+
+    try {
+      const resp = await fetch(`https://api.frankfurter.app/${fecha}?from=EUR&to=IDR`);
+      if (!resp.ok) throw new Error('API no disponible');
+      const data = await resp.json();
+
+      const tasaEURtoIDR = data.rates.IDR;
+      const fechaReal = data.date;
+
+      let resImporte, resTasa, resLabel, resValor, copyVal1, copyTasa;
+
+      resTasa = tasaEURtoIDR.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' IDR';
+      copyTasa = tasaEURtoIDR.toFixed(0);
+
+      if (dir === 'IDR_to_EUR') {
+        const euros = importe / tasaEURtoIDR;
+        resImporte = importe.toLocaleString('es-ES') + ' IDR';
+        resLabel = 'Euros';
+        resValor = euros.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+        copyVal1 = importe.toFixed(0);
+        document.getElementById('copy-label-1').textContent = 'Cantidad IDR';
+      } else {
+        const rupias = importe * tasaEURtoIDR;
+        resImporte = importe.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
+        resLabel = 'Rupias';
+        resValor = rupias.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' IDR';
+        copyVal1 = rupias.toFixed(0);
+        document.getElementById('copy-label-1').textContent = 'Cantidad IDR equiv.';
+      }
+
+      document.getElementById('res-importe').textContent = resImporte;
+      document.getElementById('res-tasa').textContent = resTasa;
+      document.getElementById('res-label').textContent = resLabel;
+      document.getElementById('res-valor').textContent = resValor;
+      document.getElementById('copy-idr').textContent = copyVal1;
+      document.getElementById('copy-tasa').textContent = copyTasa;
+
+      const aviso = document.getElementById('aviso');
+      if (fechaReal !== fecha) {
+        aviso.style.display = 'block';
+        aviso.textContent = `Sin datos para ${formatFecha(fecha)} (fin de semana o festivo). Se usó el tipo del ${formatFecha(fechaReal)}.`;
+      } else {
+        aviso.style.display = 'none';
+      }
+
+      resDiv.style.display = 'block';
+
+    } catch (e) {
+      mostrarError('No se pudo obtener el tipo de cambio. Comprueba tu conexión o prueba con otra fecha.');
+    } finally {
+      btn.textContent = 'Calcular tipo de cambio histórico';
+      btn.disabled = false;
+    }
+  }
+
+  function mostrarError(msg) {
+    const b = document.getElementById('error-box');
+    b.textContent = msg;
+    b.style.display = 'block';
+  }
+
+  function formatFecha(str) {
+    const [y, m, d] = str.split('-');
+    return `${d}/${m}/${y}`;
+  }
+</script>
+</body>
+</html>
