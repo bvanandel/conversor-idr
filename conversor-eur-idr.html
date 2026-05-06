@@ -6,83 +6,53 @@
   <title>Conversor EUR / IDR</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: #f7f6f3;
       min-height: 100vh;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
+      display: flex; align-items: flex-start; justify-content: center;
       padding: 2rem 1rem;
     }
- 
     .card {
-      background: #ffffff;
-      border-radius: 12px;
-      border: 1px solid #e8e6e0;
-      padding: 2rem;
-      width: 100%;
-      max-width: 480px;
+      background: #fff; border-radius: 12px;
+      border: 1px solid #e8e6e0; padding: 2rem;
+      width: 100%; max-width: 480px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
- 
     .header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 1.75rem;
-      padding-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 1.75rem; padding-bottom: 1.25rem;
       border-bottom: 1px solid #e8e6e0;
     }
- 
     .header-icon {
-      width: 36px; height: 36px;
-      background: #f0faf5;
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      width: 36px; height: 36px; background: #f0faf5;
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
     }
- 
     h1 { font-size: 16px; font-weight: 600; color: #1a1a1a; }
     .subtitle { font-size: 12px; color: #9b9b9b; margin-top: 1px; }
- 
     label {
-      display: block;
-      font-size: 11px; font-weight: 600;
-      color: #6b6b6b;
-      margin-bottom: 6px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+      display: block; font-size: 11px; font-weight: 600;
+      color: #6b6b6b; margin-bottom: 6px;
+      letter-spacing: 0.4px; text-transform: uppercase;
     }
- 
     .field { margin-bottom: 14px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
- 
     input[type="date"], input[type="number"], select {
       width: 100%; height: 40px;
-      border: 1px solid #e0deda;
-      border-radius: 8px;
-      padding: 0 12px;
-      font-size: 14px; color: #1a1a1a;
-      background: #fafaf9;
-      outline: none;
+      border: 1px solid #e0deda; border-radius: 8px;
+      padding: 0 12px; font-size: 14px; color: #1a1a1a;
+      background: #fafaf9; outline: none;
       transition: border-color 0.15s;
       -webkit-appearance: none; appearance: none;
     }
- 
     input:focus, select:focus { border-color: #1d9e75; background: #fff; }
- 
     select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239b9b9b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 32px;
+      background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
     }
- 
     input[type="number"]::-webkit-outer-spin-button,
     input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
- 
     button {
       width: 100%; height: 42px;
       background: #1a1a1a; color: #fff;
@@ -91,19 +61,14 @@
       cursor: pointer; margin-top: 6px;
       transition: background 0.15s;
     }
- 
     button:hover { background: #2d2d2d; }
-    button:disabled { background: #c0c0c0; cursor: not-allowed; }
- 
+    button:disabled { background: #b0b0b0; cursor: not-allowed; }
     .resultado { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e8e6e0; }
- 
     .metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
- 
     .metric { background: #f7f6f3; border-radius: 8px; padding: 12px 8px; text-align: center; }
     .metric-label { font-size: 10px; color: #9b9b9b; margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
     .metric-value { font-size: 13px; font-weight: 600; color: #1a1a1a; }
     .metric-value.big { font-size: 16px; color: #1d9e75; }
- 
     .notion-box { background: #f0faf5; border: 1px solid #c5e8d8; border-radius: 8px; padding: 14px; }
     .notion-box-title { font-size: 11px; font-weight: 700; color: #0f6e56; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px; }
     .notion-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -113,22 +78,17 @@
       font-size: 13px; font-weight: 700; color: #085041;
       background: #fff; border: 1px solid #c5e8d8;
       border-radius: 6px; padding: 7px 10px;
-      cursor: pointer; user-select: all;
-      transition: background 0.15s;
+      cursor: pointer; user-select: all; transition: background 0.15s;
     }
     .notion-field-value:hover { background: #e4f4ed; }
     .copy-hint { font-size: 11px; color: #9b9b9b; margin-top: 8px; text-align: center; }
- 
     .aviso { display: none; margin-top: 10px; font-size: 12px; color: #7a5c00; background: #fef9e7; border: 1px solid #f4d66c; border-radius: 6px; padding: 8px 12px; }
     .error-box { display: none; margin-top: 14px; font-size: 13px; color: #993c1d; background: #faece7; border: 1px solid #f0997b; border-radius: 8px; padding: 10px 14px; }
- 
-    .link-directo { display: none; margin-top: 10px; font-size: 12px; text-align: center; }
-    .link-directo a { color: #1d9e75; text-decoration: underline; }
+    .fuente { display: none; margin-top: 8px; font-size: 11px; color: #9b9b9b; text-align: right; }
   </style>
 </head>
 <body>
 <div class="card">
- 
   <div class="header">
     <div class="header-icon">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -139,7 +99,7 @@
     </div>
     <div>
       <h1>Conversor EUR / IDR</h1>
-      <div class="subtitle">Tipo de cambio histórico · BCE vía Frankfurter</div>
+      <div class="subtitle">Tipo de cambio histórico</div>
     </div>
   </div>
  
@@ -163,11 +123,7 @@
   </div>
  
   <button id="btn" onclick="calcular()">Calcular tipo de cambio histórico</button>
- 
   <div id="error-box" class="error-box"></div>
-  <div class="link-directo" id="link-directo">
-    O abre la app en una pestaña nueva: <a id="link-app" href="#" target="_blank">bvanandel.github.io/conversor-idr</a>
-  </div>
  
   <div class="resultado" id="resultado">
     <div class="metrics">
@@ -184,125 +140,137 @@
         <div class="metric-value big" id="res-valor">—</div>
       </div>
     </div>
- 
     <div class="notion-box">
       <div class="notion-box-title">Copiar a Notion</div>
       <div class="notion-fields">
         <div>
           <div class="notion-field-label" id="copy-label-1">Cantidad IDR</div>
-          <div class="notion-field-value" id="copy-idr" title="Clic para seleccionar">—</div>
+          <div class="notion-field-value" id="copy-idr">—</div>
         </div>
         <div>
           <div class="notion-field-label">Tipo de cambio</div>
-          <div class="notion-field-value" id="copy-tasa" title="Clic para seleccionar">—</div>
+          <div class="notion-field-value" id="copy-tasa">—</div>
         </div>
       </div>
       <div class="copy-hint">Haz clic en el valor para seleccionarlo y copiarlo</div>
     </div>
- 
     <div class="aviso" id="aviso"></div>
+    <div class="fuente" id="fuente"></div>
   </div>
- 
 </div>
  
 <script>
-  const hoy = new Date().toISOString().split('T')[0];
-  const fechaInput = document.getElementById('fecha');
-  fechaInput.value = hoy;
-  fechaInput.max = hoy;
- 
-  // URL de la app para el link directo
-  document.getElementById('link-app').href = window.location.href;
+  var hoy = new Date().toISOString().split('T')[0];
+  var fi = document.getElementById('fecha');
+  fi.value = hoy;
+  fi.max = hoy;
  
   function cambiarDireccion() {
-    const dir = document.getElementById('direccion').value;
     document.getElementById('label-importe').textContent =
-      dir === 'IDR_to_EUR' ? 'Importe en IDR (rupias)' : 'Importe en EUR (euros)';
+      document.getElementById('direccion').value === 'IDR_to_EUR'
+        ? 'Importe en IDR (rupias)' : 'Importe en EUR (euros)';
     document.getElementById('resultado').style.display = 'none';
     document.getElementById('error-box').style.display = 'none';
-    document.getElementById('link-directo').style.display = 'none';
   }
  
-  async function intentarFetch(url, opciones) {
-    const resp = await fetch(url, opciones);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    return resp;
+  function fetchConTimeout(url, ms) {
+    return new Promise(function(resolve, reject) {
+      var timer = setTimeout(function() { reject(new Error('timeout')); }, ms);
+      fetch(url).then(function(r) {
+        clearTimeout(timer);
+        resolve(r);
+      }).catch(function(e) {
+        clearTimeout(timer);
+        reject(e);
+      });
+    });
   }
  
-  async function obtenerTasa(fecha) {
-    const apiUrl = `https://api.frankfurter.app/${fecha}?from=EUR&to=IDR`;
+  function obtenerTasa(fecha) {
+    return new Promise(function(resolve, reject) {
+      var intentos = [
+        {
+          label: 'Frankfurter',
+          url: 'https://api.frankfurter.app/' + fecha + '?from=EUR&to=IDR',
+          parse: function(d) { return { tasa: d.rates.IDR, fecha: d.date }; }
+        },
+        {
+          label: 'jsdelivr',
+          url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@' + fecha + '/v1/currencies/eur.json',
+          parse: function(d) { return { tasa: d.eur.idr, fecha: fecha }; }
+        },
+        {
+          label: 'jsdelivr-latest',
+          url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json',
+          parse: function(d) { return { tasa: d.eur.idr, fecha: 'reciente' }; }
+        },
+        {
+          label: 'unpkg',
+          url: 'https://unpkg.com/@fawazahmed0/currency-api@' + fecha + '/v1/currencies/eur.json',
+          parse: function(d) { return { tasa: d.eur.idr, fecha: fecha }; }
+        }
+      ];
  
-    // Intento 1: directo
-    try {
-      const r = await intentarFetch(apiUrl, { mode: 'cors' });
-      return await r.json();
-    } catch(e) {}
- 
-    // Intento 2: proxy allorigins
-    try {
-      const r = await intentarFetch(
-        `https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`
-      );
-      const wrapper = await r.json();
-      return JSON.parse(wrapper.contents);
-    } catch(e) {}
- 
-    // Intento 3: proxy corsproxy.io
-    try {
-      const r = await intentarFetch(`https://corsproxy.io/?${encodeURIComponent(apiUrl)}`);
-      return await r.json();
-    } catch(e) {}
- 
-    // Intento 4: proxy thingproxy
-    try {
-      const r = await intentarFetch(`https://thingproxy.freeboard.io/fetch/${apiUrl}`);
-      return await r.json();
-    } catch(e) {}
- 
-    throw new Error('Todos los métodos fallaron.');
+      var i = 0;
+      function probar() {
+        if (i >= intentos.length) { reject(new Error('Todos los servidores fallaron.')); return; }
+        var intento = intentos[i++];
+        fetchConTimeout(intento.url, 7000)
+          .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function(d) {
+            var resultado = intento.parse(d);
+            if (!resultado.tasa) throw new Error('Sin dato IDR');
+            resultado.fuente = intento.label;
+            resolve(resultado);
+          })
+          .catch(function() { probar(); });
+      }
+      probar();
+    });
   }
  
-  async function calcular() {
-    const fecha = document.getElementById('fecha').value;
-    const importe = parseFloat(document.getElementById('importe').value);
-    const dir = document.getElementById('direccion').value;
-    const btn = document.getElementById('btn');
-    const errBox = document.getElementById('error-box');
-    const resDiv = document.getElementById('resultado');
-    const linkDiv = document.getElementById('link-directo');
+  function calcular() {
+    var fecha = document.getElementById('fecha').value;
+    var importe = parseFloat(document.getElementById('importe').value);
+    var dir = document.getElementById('direccion').value;
+    var btn = document.getElementById('btn');
+    var errBox = document.getElementById('error-box');
+    var resDiv = document.getElementById('resultado');
  
     errBox.style.display = 'none';
     resDiv.style.display = 'none';
-    linkDiv.style.display = 'none';
  
     if (!fecha) { mostrarError('Selecciona una fecha.'); return; }
     if (!importe || isNaN(importe) || importe <= 0) { mostrarError('Introduce un importe válido.'); return; }
  
-    btn.textContent = 'Consultando BCE...';
+    btn.textContent = 'Consultando...';
     btn.disabled = true;
  
-    try {
-      const data = await obtenerTasa(fecha);
-      const tasaEURtoIDR = data.rates.IDR;
-      const fechaReal = data.date;
+    obtenerTasa(fecha).then(function(resultado) {
+      var tasa = resultado.tasa;
+      var fechaReal = resultado.fecha;
+      var fuente = resultado.fuente;
  
-      let resImporte, resLabel, resValor, copyVal1;
-      const resTasa = tasaEURtoIDR.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' IDR';
-      const copyTasa = tasaEURtoIDR.toFixed(0);
+      var resTasa = Math.round(tasa).toLocaleString('es-ES') + ' IDR';
+      var copyTasa = Math.round(tasa).toString();
+      var resImporte, resLabel, resValor, copyVal1;
  
       if (dir === 'IDR_to_EUR') {
-        const euros = importe / tasaEURtoIDR;
+        var euros = importe / tasa;
         resImporte = importe.toLocaleString('es-ES') + ' IDR';
         resLabel = 'Euros';
         resValor = euros.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-        copyVal1 = importe.toFixed(0);
+        copyVal1 = Math.round(importe).toString();
         document.getElementById('copy-label-1').textContent = 'Cantidad IDR';
       } else {
-        const rupias = importe * tasaEURtoIDR;
+        var rupias = importe * tasa;
         resImporte = importe.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
         resLabel = 'Rupias';
-        resValor = rupias.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' IDR';
-        copyVal1 = rupias.toFixed(0);
+        resValor = Math.round(rupias).toLocaleString('es-ES') + ' IDR';
+        copyVal1 = Math.round(rupias).toString();
         document.getElementById('copy-label-1').textContent = 'Cantidad IDR equiv.';
       }
  
@@ -313,34 +281,38 @@
       document.getElementById('copy-idr').textContent = copyVal1;
       document.getElementById('copy-tasa').textContent = copyTasa;
  
-      const aviso = document.getElementById('aviso');
-      if (fechaReal !== fecha) {
+      var aviso = document.getElementById('aviso');
+      if (fechaReal !== fecha && fechaReal !== 'reciente') {
         aviso.style.display = 'block';
-        aviso.textContent = `Sin datos para ${fmt(fecha)} (fin de semana o festivo). Se usó el tipo del ${fmt(fechaReal)}.`;
+        aviso.textContent = 'Sin datos exactos para ' + fmt(fecha) + '. Se usó el tipo del ' + fmt(fechaReal) + '.';
       } else {
         aviso.style.display = 'none';
       }
  
+      var fuenteEl = document.getElementById('fuente');
+      fuenteEl.style.display = 'block';
+      fuenteEl.textContent = 'Fuente: ' + fuente;
+ 
       resDiv.style.display = 'block';
  
-    } catch(e) {
-      mostrarError('No se pudo obtener el tipo de cambio. Notion bloquea llamadas a APIs externas. Usa el enlace de abajo para abrir la app en una pestaña aparte.');
-      linkDiv.style.display = 'block';
-    } finally {
+    }).catch(function(e) {
+      mostrarError('No se pudo obtener el tipo de cambio. Comprueba tu conexión a internet.');
+    }).finally(function() {
       btn.textContent = 'Calcular tipo de cambio histórico';
       btn.disabled = false;
-    }
+    });
   }
  
   function mostrarError(msg) {
-    const b = document.getElementById('error-box');
+    var b = document.getElementById('error-box');
     b.textContent = msg;
     b.style.display = 'block';
   }
  
   function fmt(str) {
-    const [y, m, d] = str.split('-');
-    return `${d}/${m}/${y}`;
+    if (!str || str === 'reciente') return str;
+    var p = str.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
   }
 </script>
 </body>
